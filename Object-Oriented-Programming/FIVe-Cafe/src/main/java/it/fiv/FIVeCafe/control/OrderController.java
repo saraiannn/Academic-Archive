@@ -82,6 +82,10 @@ public class OrderController {
             throw new IllegalStateException("Cannot cancel an order already sent");
         }
         orders.remove(foundOrder);
+        // if it was the last order created, its number becomes available again
+        if (orderId == orderNumberCounter - 1) {
+            orderNumberCounter--;
+        }
     }
 
     // helper method
